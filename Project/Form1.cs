@@ -1,54 +1,62 @@
 ﻿using Project.Pages;
 using System;
 using Project.Entities;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Project
 {
     public partial class Form1 : Form
     {
-        Player currentPlayer = new Player();
+        Player currentPlayer = new Player("Пабло Эскобар");
         UserControl1 userControl1;
         ShopPage shopPage;
+        BattlePage battlePage;
+
         public Form1()
         {
             InitializeComponent();
             userControl1 = new UserControl1(currentPlayer);
             shopPage = new ShopPage();
+            battlePage = new BattlePage(currentPlayer);
         }
 
-        public UserControl1 UserControl1 { get => userControl1; set => userControl1 = value; }
-        public ShopPage ShopPage { get => shopPage; set => shopPage = value; }
+        private void Form1_Load(object sender, EventArgs e) { }
+        private void panel2_Paint(object sender, PaintEventArgs e) { }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void panel2_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
+        // Кнопка 1: БІЙ
         private void button1_Click(object sender, EventArgs e)
         {
             this.panel2.Controls.Clear();
-            this.panel2.Controls.Add(UserControl1);
+            battlePage.Dock = DockStyle.Fill;
+            battlePage.UpdateUI();
+            this.panel2.Controls.Add(battlePage);
         }
 
+        // Кнопка 2: ПРОФІЛЬ
         private void button2_Click(object sender, EventArgs e)
         {
             this.panel2.Controls.Clear();
-            this.panel2.Controls.Add(ShopPage);
+            userControl1.Dock = DockStyle.Fill;
+            this.panel2.Controls.Add(userControl1);
         }
 
-        
+        public void ShowMainMenu()
+        {
+            this.panel2.Controls.Clear();
+        }
+
+        // Перехоплення клавіші ПРОБІЛ (Space) для показу/приховування історії бою
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Space)
+            {
+                if (this.panel2.Controls.Contains(battlePage))
+                {
+                    battlePage.ToggleBattleLog();
+                    return true;
+                }
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
     }
 }

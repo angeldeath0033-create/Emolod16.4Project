@@ -12,5 +12,6 @@ namespace Project.Entities
         {
             this._level = level;
         }
+        public int GetLevel() => _level;
     }
 }

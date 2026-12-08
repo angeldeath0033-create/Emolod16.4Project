@@ -30,5 +30,12 @@ namespace Project.Entities
         public int GetRewardGold() => _rewardGold;
         public int GetRewardXp() => _rewardXp;
 
+        public int Attack(Player target)
+        {
+            if (target == null || target.HP.GetCurrent() <= 0)
+                return 0;
+
+            return target.TakeDamage(this._attack);
+        }
     }
 }
