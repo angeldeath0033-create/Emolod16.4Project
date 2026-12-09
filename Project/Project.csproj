@@ -95,6 +95,12 @@
     <Compile Include="Pages\BattlePage.Designer.cs">
       <DependentUpon>BattlePage.cs</DependentUpon>
     </Compile>
+    <Compile Include="Pages\EventPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\EventPage.Designer.cs">
+      <DependentUpon>EventPage.cs</DependentUpon>
+    </Compile>
     <Compile Include="Pages\ShopPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -109,7 +115,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\ArmorGenerator.cs" />
     <Compile Include="Services\EnemyGenerator.cs" />
+    <Compile Include="Services\EventGenerator.cs" />
     <Compile Include="Services\ItemGenerator.cs" />
     <Compile Include="Services\WeaponGenerator.cs" />
     <Compile Include="Utils\ChangingValue.cs" />
@@ -119,6 +127,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\BattlePage.resx">
       <DependentUpon>BattlePage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\EventPage.resx">
+      <DependentUpon>EventPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\ShopPage.resx">
       <DependentUpon>ShopPage.cs</DependentUpon>
@@ -147,8 +158,6 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="GameServices\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -1,6 +1,6 @@
-﻿using Project.Pages;
+﻿using Project.Entities;
+using Project.Pages;
 using System;
-using Project.Entities;
 using System.Windows.Forms;
 
 namespace Project
@@ -8,22 +8,21 @@ namespace Project
     public partial class Form1 : Form
     {
         Player currentPlayer = new Player("Пабло Эскобар");
-        UserControl1 userControl1;
         ShopPage shopPage;
         BattlePage battlePage;
+        EventPage eventPage;
 
         public Form1()
         {
             InitializeComponent();
-            userControl1 = new UserControl1(currentPlayer);
-            shopPage = new ShopPage();
+            shopPage = new ShopPage(currentPlayer);
             battlePage = new BattlePage(currentPlayer);
+            eventPage = new EventPage(currentPlayer);
         }
 
         private void Form1_Load(object sender, EventArgs e) { }
         private void panel2_Paint(object sender, PaintEventArgs e) { }
 
-        // Кнопка 1: БІЙ
         private void button1_Click(object sender, EventArgs e)
         {
             this.panel2.Controls.Clear();
@@ -32,12 +31,20 @@ namespace Project
             this.panel2.Controls.Add(battlePage);
         }
 
-        // Кнопка 2: ПРОФІЛЬ
         private void button2_Click(object sender, EventArgs e)
         {
             this.panel2.Controls.Clear();
-            userControl1.Dock = DockStyle.Fill;
-            this.panel2.Controls.Add(userControl1);
+            eventPage.Dock = DockStyle.Fill;
+            eventPage.StartNewEvent();
+            this.panel2.Controls.Add(eventPage);
+        }
+
+        private void Shop_Click(object sender, EventArgs e)
+        {
+            this.panel2.Controls.Clear();
+            shopPage.Dock = DockStyle.Fill;
+            shopPage.UpdateUI();
+            this.panel2.Controls.Add(shopPage);
         }
 
         public void ShowMainMenu()
@@ -45,7 +52,6 @@ namespace Project
             this.panel2.Controls.Clear();
         }
 
-        // Перехоплення клавіші ПРОБІЛ (Space) для показу/приховування історії бою
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if (keyData == Keys.Space)

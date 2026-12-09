@@ -101,7 +101,8 @@ namespace Project.Entities
         public int GetGold() => _gold;
         public int GetExperience() => _expirience;
         public int GetLevelCap() => _levelCup;
-        public int GetLevel() => _level;
+        public Weapon GetWeapon() => _weapon;
+        public Armor GetArmor() => _armor;
 
         public void AddGold(int amount)
         {

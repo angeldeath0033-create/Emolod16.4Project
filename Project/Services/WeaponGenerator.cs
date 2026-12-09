@@ -12,15 +12,15 @@ namespace Project.Services
     {
         public WeaponGenerator()
         {
-            this.names = new string[] { "Меч", "Палиця", "Бастард", "Шабля", "Рондель" };
+            this.names = new string[] { "Кастет", "Бита", "Glock", "Обріз", "Uzi", "АК-47" };
         }
 
         public override Weapon CreateOne()
         {
-            int damage = CustomRandom.GetRandomNumber(1, 100);
-
-            return new Weapon(this.ChooseRandomName(), damage * 50, damage);
+            int damage = CustomRandom.GetRandomNumber(10, 60);
+            return new Weapon(this.ChooseRandomName(), damage * 10, damage);
         }
+
 
         public override List<Weapon> CreateMany(int amount)
         {

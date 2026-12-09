@@ -57,6 +57,7 @@
             this.Shop.TabIndex = 2;
             this.Shop.Text = "Магазин";
             this.Shop.UseVisualStyleBackColor = true;
+            this.Shop.Click += new System.EventHandler(this.Shop_Click);
             // 
             // Event
             // 

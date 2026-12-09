@@ -187,6 +187,37 @@ namespace Project.Pages
                 btnAttack.Enabled = false;
                 btnFindEnemy.Enabled = true;
                 UpdateUI();
+
+                if (_currentEnemy.IsBonusReward())
+                {
+                    MessageBox.Show(
+                        $"Підвищена нагорода (x1.7)!\nЗабрали ${_currentEnemy.GetRewardGold()} і {_currentEnemy.GetRewardXp()} авторитету.",
+                        "Куш",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+
+                return;
+            }
+
+            bool lowHp = _currentEnemy.HP.GetCurrent() * 100 < _currentEnemy.HP.GetMax() * 20;
+            if (lowHp && Project.Utils.CustomRandom.GetRandomNumber(1, 10) == 1)
+            {
+                string escapedName = _currentEnemy.GetName();
+                _player.AddExperience(1);
+                Log($"[ВТЕЧА] {escapedName} зірвався з перестрілки! +1 авторитет.");
+                Log($"=== БІЙ ЗАВЕРШЕНО ===");
+                _currentEnemy = null;
+                btnAttack.Enabled = false;
+                btnFindEnemy.Enabled = true;
+                UpdateUI();
+
+                MessageBox.Show(
+                    $"{escapedName} втік з бою.\nМоральна компенсація від району в 1 авторитет.",
+                    "Втеча",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 return;
             }
 
